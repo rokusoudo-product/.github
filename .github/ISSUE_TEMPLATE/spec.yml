@@ -1,0 +1,69 @@
+name: "📋 Spec提案（機能・修正）"
+description: "新規機能・既存機能の修正を仕様（Spec）として起票する。バグ・typo など小タスクには使わない。"
+title: "[Spec] "
+labels: []
+body:
+  - type: markdown
+    attributes:
+      value: |
+        このテンプレートは **1問題 = 1 Issue** で起票するためのものです。
+        複数の機能・問題が混ざる場合は Issue を分けてください。
+        バグ修正・typo などその場で終わる小タスクには使いません（通常 Issue / 直接修正で対応）。
+
+  - type: textarea
+    id: background
+    attributes:
+      label: 背景
+      description: なぜこの提案が出たか・現状の課題
+      placeholder: 現状こうで、こういう課題がある …
+    validations:
+      required: true
+
+  - type: textarea
+    id: proposal
+    attributes:
+      label: 提案内容
+      description: 何をどう変えるか（画面・挙動・データなど具体的に）
+      placeholder: 〜を〜のように変更する …
+    validations:
+      required: true
+
+  - type: textarea
+    id: acceptance
+    attributes:
+      label: 受け入れ基準
+      description: 完了と判断できる条件をチェックボックスで
+      value: |
+        - [ ]
+        - [ ]
+    validations:
+      required: true
+
+  - type: dropdown
+    id: spec-required
+    attributes:
+      label: spec.md 要否
+      description: 大きめの機能（設計判断・画面設計を伴う規模）は spec-kit フローで spec.md を作成します
+      options:
+        - "不要（小〜中規模。そのまま実装可）"
+        - "要（spec.md が必要な規模。承認ゲートあり・代表同席で進める）"
+        - "未判断（起票時点では判断できない）"
+    validations:
+      required: true
+
+  - type: textarea
+    id: open-questions
+    attributes:
+      label: ❓未解決の質問
+      description: 疑問点があれば列挙（question ラベルの付与対象）。なければ「なし」。
+      value: |
+        - なし
+    validations:
+      required: true
+
+  - type: markdown
+    attributes:
+      value: |
+        ---
+        **実装可能の条件** = `ready` ラベルあり かつ `question` ラベルなし。
+        `ready` は代表のみが付けます（実装 GO の合図）。未解決の質問がある場合は `question` を付けてください。
